@@ -3,71 +3,861 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DevOps инженер</title>
+  <title>Профессия системный аналитик</title>
   <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background-color: white;
-      color: black;
-      line-height: 1.6;
+    :root {
+      --bg: #f5f7fb;
+      --bg-strong: #e9eef8;
+      --text: #111827;
+      --muted: #5b6475;
+      --line: rgba(17, 24, 39, 0.12);
+      --card: rgba(255, 255, 255, 0.72);
+      --card-solid: #ffffff;
+      --accent: #2563eb;
+      --accent-dark: #1e40af;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --green: #13a36f;
+      --orange: #f59e0b;
+      --radius: 8px;
+      --shadow: 0 22px 70px rgba(31, 41, 55, 0.13);
     }
 
-    main {
-      max-width: 800px;
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.16), transparent 31rem),
+        radial-gradient(circle at 88% 18%, rgba(19, 163, 111, 0.12), transparent 27rem),
+        linear-gradient(180deg, #f8fbff 0%, var(--bg) 42%, #edf3ff 100%);
+      line-height: 1.5;
+    }
+
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      content: "";
+      background-image:
+        linear-gradient(rgba(17, 24, 39, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 24, 39, 0.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, black, transparent 75%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 32px));
       margin: 0 auto;
-      padding: 40px 20px;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 0;
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      color: white;
+      background: linear-gradient(135deg, var(--accent), var(--green));
+      border-radius: 8px;
+      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.24);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      padding: 8px 11px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.72);
+      border-color: var(--line);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(330px, 0.92fr);
+      gap: 44px;
+      align-items: center;
+      min-height: calc(100vh - 74px);
+      padding: 52px 0 76px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      margin: 0 0 18px;
+      padding: 7px 12px;
+      color: var(--accent-dark);
+      font-size: 14px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(37, 99, 235, 0.2);
+      border-radius: 999px;
+      box-shadow: 0 10px 28px rgba(31, 41, 55, 0.08);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
     }
 
     h1 {
-      font-size: 36px;
-      margin-bottom: 16px;
+      max-width: 820px;
+      margin-bottom: 22px;
+      font-size: clamp(44px, 8vw, 88px);
+      line-height: 0.95;
+      letter-spacing: 0;
     }
 
     h2 {
-      margin-top: 32px;
-      font-size: 24px;
+      margin-bottom: 14px;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.05;
+      letter-spacing: 0;
     }
 
-    p,
-    li {
+    h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    .lead {
+      max-width: 690px;
+      margin-bottom: 28px;
+      color: var(--muted);
+      font-size: clamp(18px, 2vw, 22px);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      font-weight: 800;
+      border-radius: 8px;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+
+    .button.primary {
+      color: white;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      box-shadow: 0 18px 34px rgba(37, 99, 235, 0.28);
+    }
+
+    .button.secondary {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid var(--line);
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-panel {
+      position: relative;
+      min-height: 500px;
+      padding: 22px;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.4));
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(22px);
+    }
+
+    .hero-panel::before {
+      position: absolute;
+      inset: 18px 22px auto auto;
+      width: 180px;
+      height: 180px;
+      content: "";
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.22), transparent 67%);
+      filter: blur(3px);
+    }
+
+    .system-map {
+      position: relative;
+      display: grid;
+      gap: 16px;
+      height: 100%;
+      min-height: 456px;
+      align-content: center;
+    }
+
+    .map-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .map-card {
+      position: relative;
+      z-index: 1;
+      min-height: 112px;
+      padding: 17px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.74);
+      border: 1px solid rgba(17, 24, 39, 0.1);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 36px rgba(31, 41, 55, 0.09);
+    }
+
+    .map-card strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .map-card span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .map-card.main {
+      display: grid;
+      min-height: 138px;
+      place-items: center;
+      text-align: center;
+      color: white;
+      background: linear-gradient(135deg, #1d4ed8, #0f766e);
+    }
+
+    .map-card.main span {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 28px;
+    }
+
+    .section-header p {
+      max-width: 520px;
+      margin-bottom: 0;
+      color: var(--muted);
       font-size: 18px;
+    }
+
+    .glass {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.74);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(20px);
+    }
+
+    .simple-card {
+      padding: 28px;
+    }
+
+    .simple-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight {
+      color: var(--accent-dark);
+      font-weight: 800;
+    }
+
+    .task-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .task {
+      min-height: 184px;
+      padding: 22px;
+      background: var(--card-solid);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 14px 38px rgba(31, 41, 55, 0.08);
+    }
+
+    .task-number {
+      display: inline-grid;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 18px;
+      place-items: center;
+      color: var(--accent-dark);
+      font-weight: 900;
+      background: var(--accent-soft);
+      border-radius: 8px;
+    }
+
+    .task p,
+    .skill-card p,
+    .step p,
+    .day-item p,
+    .importance-card p,
+    .placeholder p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .skill-card {
+      padding: 26px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .skill-list li {
+      padding: 8px 11px;
+      color: #263244;
+      font-size: 14px;
+      font-weight: 700;
+      background: #eef4ff;
+      border: 1px solid rgba(37, 99, 235, 0.14);
+      border-radius: 999px;
+    }
+
+    .career {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      counter-reset: step;
+    }
+
+    .step {
+      position: relative;
+      padding: 24px;
+      background: var(--card-solid);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .step::before {
+      display: inline-grid;
+      width: 32px;
+      height: 32px;
+      margin-bottom: 18px;
+      place-items: center;
+      color: white;
+      font-size: 14px;
+      font-weight: 900;
+      content: counter(step);
+      counter-increment: step;
+      background: var(--text);
+      border-radius: 8px;
+    }
+
+    .day {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .day-feature {
+      display: grid;
+      padding: 30px;
+      align-content: end;
+      color: white;
+      background:
+        linear-gradient(150deg, rgba(15, 23, 42, 0.1), rgba(15, 23, 42, 0.76)),
+        linear-gradient(135deg, #2563eb, #13a36f);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .day-feature h3 {
+      max-width: 360px;
+      margin-bottom: 14px;
+      font-size: 34px;
+    }
+
+    .day-feature p {
+      max-width: 360px;
+      margin-bottom: 0;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+
+    .day-item {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 18px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .time {
+      color: var(--accent-dark);
+      font-weight: 900;
+    }
+
+    .importance {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .importance-card {
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 18px;
+      place-items: center;
+      font-weight: 900;
+      color: white;
+      background: linear-gradient(135deg, var(--accent), var(--green));
+      border-radius: 8px;
+    }
+
+    .placeholder {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+      padding: 28px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(236, 243, 255, 0.86));
+      border: 1px dashed rgba(37, 99, 235, 0.34);
+      border-radius: var(--radius);
+    }
+
+    .placeholder-badge {
+      padding: 10px 13px;
+      color: var(--accent-dark);
+      font-size: 14px;
+      font-weight: 900;
+      background: var(--accent-soft);
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .footer {
+      padding: 34px 0 46px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .day {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .task-grid,
+      .importance {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .career {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        width: min(100% - 24px, 1180px);
+      }
+
+      .nav {
+        position: relative;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+      }
+
+      .hero {
+        padding-top: 28px;
+      }
+
+      h1 {
+        font-size: 46px;
+      }
+
+      .section {
+        padding: 48px 0;
+      }
+
+      .section-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .hero-panel {
+        min-height: auto;
+        padding: 14px;
+      }
+
+      .system-map {
+        min-height: auto;
+      }
+
+      .map-row,
+      .task-grid,
+      .skills,
+      .career,
+      .importance,
+      .placeholder {
+        grid-template-columns: 1fr;
+      }
+
+      .day-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .placeholder-badge {
+        width: fit-content;
+      }
     }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Профессия: DevOps инженер</h1>
+  <header class="page nav">
+    <a class="brand" href="#top" aria-label="К началу страницы">
+      <span class="brand-mark">SA</span>
+      <span>Системный аналитик</span>
+    </a>
+    <nav class="nav-links" aria-label="Разделы страницы">
+      <a href="#about">Кто это</a>
+      <a href="#tasks">Задачи</a>
+      <a href="#skills">Навыки</a>
+      <a href="#career">Старт</a>
+      <a href="#day">День</a>
+      <a href="#ertx">ЭРТХ</a>
+    </nav>
+  </header>
 
-    <p>
-      DevOps инженер помогает разработчикам быстрее и надежнее выпускать сайты,
-      приложения и сервисы. Он настраивает серверы, автоматизирует запуск
-      программ, следит за стабильной работой системы и помогает команде
-      исправлять технические проблемы.
-    </p>
+  <main id="top">
+    <section class="page hero">
+      <div>
+        <p class="eyebrow">Профессия в IT и цифровых продуктах</p>
+        <h1>Системный аналитик</h1>
+        <p class="lead">
+          Специалист, который переводит потребности бизнеса на понятный язык для команды разработки:
+          описывает требования, продумывает логику системы и помогает создать работающий продукт.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#about">Разобраться за 5 минут</a>
+          <a class="button secondary" href="#career">Как войти в профессию</a>
+        </div>
+      </div>
 
-    <h2>Чем занимается DevOps инженер</h2>
-    <ul>
-      <li>Настраивает серверы и облачные сервисы.</li>
-      <li>Автоматизирует сборку, тестирование и выпуск программ.</li>
-      <li>Следит за работой сайтов и приложений.</li>
-      <li>Помогает быстро находить и исправлять ошибки.</li>
-      <li>Работает с системами безопасности и резервного копирования.</li>
-    </ul>
+      <div class="hero-panel" aria-label="Схема роли системного аналитика">
+        <div class="system-map">
+          <div class="map-row">
+            <div class="map-card">
+              <strong>Бизнес</strong>
+              <span>Формулирует цель, ограничения и ожидаемый результат.</span>
+            </div>
+            <div class="map-card">
+              <strong>Пользователи</strong>
+              <span>Подсказывают, как процесс работает в реальной жизни.</span>
+            </div>
+          </div>
+          <div class="map-card main">
+            <div>
+              <strong>Системный аналитик</strong>
+              <span>Связывает смысл, процессы, данные и техническое решение.</span>
+            </div>
+          </div>
+          <div class="map-row">
+            <div class="map-card">
+              <strong>Разработка</strong>
+              <span>Получает понятные требования, сценарии и правила.</span>
+            </div>
+            <div class="map-card">
+              <strong>Тестирование</strong>
+              <span>Проверяет продукт по описанному ожидаемому поведению.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <h2>Какие знания нужны</h2>
-    <p>
-      DevOps инженеру полезно знать Linux, сети, Docker, Git, основы
-      программирования, облачные платформы и инструменты автоматизации. Также
-      важно уметь работать в команде и понятно объяснять технические решения.
-    </p>
+    <section class="page section" id="about">
+      <div class="section-header">
+        <h2>Кто это простыми словами</h2>
+        <p>Системный аналитик не просто пишет документы. Он помогает всем участникам проекта одинаково понимать задачу.</p>
+      </div>
+      <div class="glass simple-card">
+        <p>
+          Представим, что компании нужен новый сервис. Заказчик говорит: <span class="highlight">“хочу, чтобы было удобно и быстро”</span>.
+          Разработчикам этого мало: им нужны правила, сценарии, данные, ошибки, ограничения и примеры.
+          Системный аналитик выясняет детали, раскладывает задачу на понятные части и описывает, как именно должна работать система.
+        </p>
+      </div>
+    </section>
 
-    <h2>Почему эта профессия важна</h2>
-    <p>
-      Без DevOps инженера современные IT-команды выпускали бы обновления
-      медленнее и с большим количеством ошибок. Эта профессия помогает делать
-      цифровые продукты стабильными, безопасными и удобными для пользователей.
-    </p>
+    <section class="page section" id="tasks">
+      <div class="section-header">
+        <h2>Рабочие задачи</h2>
+        <p>В работе аналитика много общения, логики, схем и проверки деталей.</p>
+      </div>
+      <div class="task-grid">
+        <article class="task">
+          <span class="task-number">1</span>
+          <h3>Собирать требования</h3>
+          <p>Проводить встречи, задавать уточняющие вопросы и отделять реальные потребности от общих пожеланий.</p>
+        </article>
+        <article class="task">
+          <span class="task-number">2</span>
+          <h3>Описывать процессы</h3>
+          <p>Показывать, кто что делает, где появляются данные и какие шаги нужны для результата.</p>
+        </article>
+        <article class="task">
+          <span class="task-number">3</span>
+          <h3>Проектировать логику</h3>
+          <p>Продумывать статусы, роли пользователей, условия, исключения и поведение системы.</p>
+        </article>
+        <article class="task">
+          <span class="task-number">4</span>
+          <h3>Работать с данными</h3>
+          <p>Разбираться, какие данные нужны, откуда они берутся и как проходят через систему.</p>
+        </article>
+        <article class="task">
+          <span class="task-number">5</span>
+          <h3>Писать документацию</h3>
+          <p>Готовить пользовательские сценарии, спецификации, схемы интеграций и описания API.</p>
+        </article>
+        <article class="task">
+          <span class="task-number">6</span>
+          <h3>Поддерживать команду</h3>
+          <p>Объяснять требования разработчикам, помогать тестировщикам и быстро уточнять спорные моменты.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="page section" id="skills">
+      <div class="section-header">
+        <h2>Hard skills и soft skills</h2>
+        <p>Профессия стоит на двух опорах: техническое мышление и умение договариваться с людьми.</p>
+      </div>
+      <div class="skills">
+        <article class="skill-card">
+          <h3>Hard skills</h3>
+          <p>Инструменты и знания, которые помогают описывать систему точно и проверяемо.</p>
+          <ul class="skill-list">
+            <li>SQL и базы данных</li>
+            <li>UML / BPMN</li>
+            <li>REST API</li>
+            <li>JSON и XML</li>
+            <li>Интеграции</li>
+            <li>Техническая документация</li>
+            <li>Основы тестирования</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <h3>Soft skills</h3>
+          <p>Навыки, без которых сложно понять задачу, защитить решение и не потерять детали.</p>
+          <ul class="skill-list">
+            <li>Коммуникация</li>
+            <li>Критическое мышление</li>
+            <li>Внимательность</li>
+            <li>Структурность</li>
+            <li>Переговоры</li>
+            <li>Ответственность</li>
+            <li>Умение объяснять</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="page section" id="career">
+      <div class="section-header">
+        <h2>Как начать студенту</h2>
+        <p>Войти в профессию можно без большого опыта, если постепенно собрать базу и показать практику.</p>
+      </div>
+      <div class="career">
+        <article class="step">
+          <h3>Понять основы IT</h3>
+          <p>Разобраться, как устроены сайты, приложения, базы данных, клиент-серверная архитектура и жизненный цикл разработки.</p>
+        </article>
+        <article class="step">
+          <h3>Освоить аналитику</h3>
+          <p>Научиться писать требования, строить простые схемы процессов, описывать роли, сценарии и бизнес-правила.</p>
+        </article>
+        <article class="step">
+          <h3>Сделать портфолио</h3>
+          <p>Взять учебный кейс: например, сервис записи на прием, интернет-магазин или личный кабинет, и описать его как аналитик.</p>
+        </article>
+        <article class="step">
+          <h3>Искать практику</h3>
+          <p>Откликаться на стажировки, junior-вакансии и проектные роли, где нужны внимательность, логика и желание разбираться.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="page section" id="day">
+      <div class="section-header">
+        <h2>Один день из жизни</h2>
+        <p>День редко состоит из одной задачи: аналитик постоянно переключается между людьми, документами и деталями системы.</p>
+      </div>
+      <div class="day">
+        <div class="day-feature">
+          <h3>Главная цель дня</h3>
+          <p>Сделать неопределенность меньше: уточнить спорные места, записать решения и передать команде понятный план.</p>
+        </div>
+        <div class="timeline">
+          <div class="day-item">
+            <strong class="time">09:30</strong>
+            <p>Проверка сообщений, задач и вопросов от разработчиков или тестировщиков.</p>
+          </div>
+          <div class="day-item">
+            <strong class="time">11:00</strong>
+            <p>Встреча с заказчиком: уточнение процесса, ограничений и ожидаемого результата.</p>
+          </div>
+          <div class="day-item">
+            <strong class="time">13:30</strong>
+            <p>Описание требований: сценарии, схемы, правила обработки данных и исключения.</p>
+          </div>
+          <div class="day-item">
+            <strong class="time">16:00</strong>
+            <p>Обсуждение с командой разработки: что понятно, что рискованно, что нужно уточнить до реализации.</p>
+          </div>
+          <div class="day-item">
+            <strong class="time">17:30</strong>
+            <p>Обновление документации, фиксация решений и подготовка вопросов на следующий день.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page section" id="ertx">
+      <div class="section-header">
+        <h2>Почему роль важна для ЭРТХ</h2>
+        <p>Когда у организации много процессов, данных и участников, аналитик помогает превратить сложность в управляемую систему.</p>
+      </div>
+      <div class="importance">
+        <article class="importance-card">
+          <span class="icon">01</span>
+          <h3>Меньше ошибок в проектах</h3>
+          <p>Требования фиксируются заранее, поэтому команда меньше переделывает работу из-за недопонимания.</p>
+        </article>
+        <article class="importance-card">
+          <span class="icon">02</span>
+          <h3>Понятнее цифровые процессы</h3>
+          <p>Аналитик описывает, как данные и действия проходят через систему, где есть риски и точки контроля.</p>
+        </article>
+        <article class="importance-card">
+          <span class="icon">03</span>
+          <h3>Быстрее связь бизнеса и IT</h3>
+          <p>Заказчики, разработчики и пользователи получают общий язык, а решения принимаются на основе конкретных правил.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="page section" id="interactive">
+      <div class="placeholder">
+        <div>
+          <h2>Интерактив добавим следующим шагом</h2>
+          <p>
+            Здесь можно разместить тест, карточки с задачами аналитика или мини-игру,
+            где пользователь выбирает правильные вопросы для заказчика.
+          </p>
+        </div>
+        <span class="placeholder-badge">В разработке</span>
+      </div>
+    </section>
   </main>
+
+  <footer class="page footer">
+    <span>Учебный сайт о профессии системного аналитика</span>
+  </footer>
 </body>
 </html>
